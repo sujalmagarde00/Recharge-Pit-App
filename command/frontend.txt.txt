@@ -1,0 +1,15 @@
+cd frontend
+
+npm install
+
+npm install react-router-dom
+
+npm install axios
+
+npm install leaflet
+
+npm install react-leaflet
+
+npm install react-icons
+
+npm run dev

@@ -1,0 +1,211 @@
+-- =========================================
+-- DATABASE
+-- =========================================
+
+CREATE DATABASE IF NOT EXISTS rechargepit;
+
+USE rechargepit;
+
+-- =========================================
+-- USERS TABLE
+-- =========================================
+
+CREATE TABLE users (
+id INT AUTO_INCREMENT PRIMARY KEY,
+name VARCHAR(100) NOT NULL,
+email VARCHAR(150) UNIQUE NOT NULL,
+password VARCHAR(255) NOT NULL,
+created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+-- =========================================
+-- RECHARGE PIT REPORTS
+-- =========================================
+
+CREATE TABLE recharge_reports (
+id INT AUTO_INCREMENT PRIMARY KEY,
+
+```
+latitude DOUBLE,
+longitude DOUBLE,
+
+yearlyRainfall VARCHAR(50),
+
+soilType VARCHAR(100),
+
+absorption VARCHAR(100),
+
+flowDirection VARCHAR(50),
+
+slopeDifference DOUBLE,
+
+pitRecommendation VARCHAR(255),
+
+suitability VARCHAR(100),
+
+estimatedStorage VARCHAR(100),
+
+created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+```
+
+);
+
+-- =========================================
+-- SOIL ANALYSIS REPORTS
+-- =========================================
+
+CREATE TABLE soil_reports (
+id INT AUTO_INCREMENT PRIMARY KEY,
+
+```
+latitude DOUBLE,
+longitude DOUBLE,
+
+yearlyRainfall VARCHAR(50),
+
+elevation DOUBLE,
+
+soilType VARCHAR(100),
+
+waterAbsorption VARCHAR(100),
+
+advantages TEXT,
+
+rechargeSuitability VARCHAR(100),
+
+color VARCHAR(50),
+
+farming TEXT,
+
+drainage VARCHAR(100),
+
+pitSuggestion VARCHAR(255),
+
+created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+```
+
+);
+
+-- =========================================
+-- GROUND WATER REPORTS
+-- =========================================
+
+CREATE TABLE groundwater_reports (
+id INT AUTO_INCREMENT PRIMARY KEY,
+
+```
+latitude DOUBLE,
+longitude DOUBLE,
+
+yearlyRainfall VARCHAR(50),
+
+elevation DOUBLE,
+
+soilType VARCHAR(100),
+
+waterAbsorption VARCHAR(100),
+
+groundwaterDepth VARCHAR(50),
+
+groundwaterStatus VARCHAR(100),
+
+rechargePotential VARCHAR(100),
+
+pitSuggestion VARCHAR(255),
+
+created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+```
+
+);
+
+-- =========================================
+-- WEATHER REPORTS
+-- =========================================
+
+CREATE TABLE weather_reports (
+id INT AUTO_INCREMENT PRIMARY KEY,
+
+```
+latitude DOUBLE,
+longitude DOUBLE,
+
+temperature DOUBLE,
+
+humidity DOUBLE,
+
+windSpeed DOUBLE,
+
+rainfall DOUBLE,
+
+weatherCondition VARCHAR(100),
+
+created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+```
+
+);
+
+-- =========================================
+-- HISTORY TABLE
+-- =========================================
+
+CREATE TABLE history_reports (
+id INT AUTO_INCREMENT PRIMARY KEY,
+
+```
+reportType VARCHAR(100),
+
+reportId INT,
+
+created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+```
+
+);
+-- =========================================
+-- recharge pit report
+-- =========================================
+CREATE TABLE recharge_pit_reports(
+
+id INT PRIMARY KEY AUTO_INCREMENT,
+
+latitude DOUBLE,
+
+longitude DOUBLE,
+
+yearly_rainfall DOUBLE,
+
+soil_type VARCHAR(100),
+
+absorption VARCHAR(50),
+
+flow_direction VARCHAR(50),
+
+slope_difference DOUBLE,
+
+pit_recommendation VARCHAR(255),
+
+suitability VARCHAR(50),
+
+estimated_storage DOUBLE,
+
+created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+
+);
+
+-- =========================================
+-- CHECK TABLES
+-- =========================================
+
+SHOW TABLES;
+
+SELECT * FROM users;
+
+SELECT * FROM recharge_reports;
+
+SELECT * FROM soil_reports;
+
+SELECT * FROM groundwater_reports;
+
+SELECT * FROM weather_reports;
+
+SELECT * FROM history_reports;
+SELECT * FROM recharge_pit_reports;
